@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Helpdesk Dashboard</title>
+  <meta name="description" content="A no-build IT helpdesk dashboard: ticket queue, SLA status, and charts. Sample data included.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>IT Helpdesk Dashboard</h1>
+      <p class="subtitle">Ticket queue, SLA health, and workload at a glance · sample data</p>
+    </div>
+    <p class="updated" id="updatedAt" aria-live="polite"></p>
+  </header>
+
+  <main>
+    <section class="kpis" aria-label="Key metrics">
+      <article class="card kpi"><span class="kpi-label">Open tickets</span><strong id="kpiOpen">–</strong><span class="kpi-note" id="kpiOpenNote"></span></article>
+      <article class="card kpi danger"><span class="kpi-label">SLA breached</span><strong id="kpiBreached">–</strong><span class="kpi-note">needs escalation now</span></article>
+      <article class="card kpi warning"><span class="kpi-label">SLA at risk</span><strong id="kpiAtRisk">–</strong><span class="kpi-note">due within 4 hours</span></article>
+      <article class="card kpi"><span class="kpi-label">Resolved (sample)</span><strong id="kpiResolved">–</strong><span class="kpi-note" id="kpiResolvedNote"></span></article>
+    </section>
+
+    <section class="charts" aria-label="Charts">
+      <article class="card">
+        <h2>Open tickets by category</h2>
+        <canvas id="categoryChart" width="520" height="280" role="img"
+                aria-label="Bar chart of open tickets by category"></canvas>
+      </article>
+      <article class="card">
+        <h2>Open tickets by priority</h2>
+        <canvas id="priorityChart" width="520" height="280" role="img"
+                aria-label="Doughnut chart of open tickets by priority"></canvas>
+        <ul class="legend" id="priorityLegend"></ul>
+      </article>
+    </section>
+
+    <section class="card" aria-label="Ticket queue">
+      <div class="queue-head">
+        <h2>Ticket queue</h2>
+        <div class="filters">
+          <label>Search <input type="search" id="searchInput" placeholder="subject, requester, #id"></label>
+          <label>Status
+            <select id="statusFilter">
+              <option value="open">Open</option>
+              <option value="all">All</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Waiting">Waiting</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </label>
+          <label>Priority
+            <select id="priorityFilter">
+              <option value="all">All</option>
+              <option>P1</option><option>P2</option><option>P3</option><option>P4</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Subject</th><th>Requester</th><th>Category</th>
+                <th>Priority</th><th>Status</th><th>Assignee</th><th>SLA</th></tr>
+          </thead>
+          <tbody id="ticketRows"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="emptyState" hidden>No tickets match these filters.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with plain HTML, CSS, and JavaScript — no build step, no dependencies.
+       SLA targets: P1 4h · P2 8h · P3 24h · P4 72h.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
